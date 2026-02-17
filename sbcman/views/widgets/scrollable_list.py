@@ -273,6 +273,7 @@ class ScrollableList:
             
         # Check if text fits
         text_surface = self.font.render(text, True, self.text_color)
+        #logger.debug(f"{text_surface.get_width()} <= {max_width}")
         if text_surface.get_width() <= max_width:
             return text
             

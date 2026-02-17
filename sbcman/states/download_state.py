@@ -103,6 +103,8 @@ class DownloadState(base_state.BaseState, download_manager.DownloadObserver):
         list_x = self._calc_list_x(surface_width, list_width)
         list_y = title_height + progress_height
 
+        logger.debug(f"list_x = {list_x}")
+
         self.game_list.x = list_x
         self.game_list.y = list_y
         self.game_list.width = list_width
@@ -172,7 +174,8 @@ class DownloadState(base_state.BaseState, download_manager.DownloadObserver):
                 indicators.append("[Update]")
             else:
                 indicators.append("")
-        
+
+        logger.debug(f"{str(indicators)}")
         return indicators
 
     def _start_download(self) -> None:

@@ -45,6 +45,7 @@ class ScrollableIconList(ScrollableList):
             icon_size: Size of icons in pixels
         """
         super().__init__(x, y, width, height, item_height, font_size, padding)
+        logger.debug(f"{x}, {y}, {width}, {height}, {item_height}, {font_size}, {padding}")
         
         self.show_icons = True
         self.icon_size = icon_size
@@ -130,13 +131,17 @@ class ScrollableIconList(ScrollableList):
             # Calculate remaining space for text (account for status indicator if present)
             text_size = self.font.render(item_text, True, self.text_color)
             text_width = text_size.get_width()            
-            remaining_width = self.width - text_width - 2 * self.padding
+            #remaining_width = self.width - text_width - 2 * self.padding
+            remaining_width = self.width - 2 * self.padding
+            logger.debug(f"{remaining_width} = {self.width} - {text_width} - 2 * {self.padding}")
             
             if self.status_indicators and i < len(self.status_indicators):
                 status_text = self.status_indicators[i]
                 if status_text:
                     status_surface = self.status_font.render(status_text, True, text_color)
                     remaining_width -= status_surface.get_width() + self.padding
+                    logger.debug(f"{remaining_width} -= {status_surface.get_width()} + {self.padding}")
+                    
             
             max_text_width = max(remaining_width, 10)  # Ensure at least 10 pixels
             rendered_text = self._truncate_text(item_text, max_text_width)
@@ -148,7 +153,8 @@ class ScrollableIconList(ScrollableList):
                 status_text = self.status_indicators[i]
                 if status_text:
                     status_surface = self.status_font.render(status_text, True, text_color)
-                    status_x = self.width - 2 * self.padding - status_surface.get_width()
+                    status_x = self.x + self.width - 2 * self.padding - status_surface.get_width()
+                    logger.debug(f"{status_x} = {self.width} - 2 * {self.padding} - {status_surface.get_width()}")
                     surface.blit(status_surface, (status_x, current_y + 8))
             
             current_y += self.item_height
@@ -160,6 +166,7 @@ class ScrollableIconList(ScrollableList):
             surface: Pygame surface to render on
         """
         # Draw background with adaptive height
+        logger.debug(f"self.x = {self.x}")
         pygame.draw.rect(surface, self.bg_color, (self.x, self.y, self.width, self.actual_height))
         
         # Draw border with adaptive height
