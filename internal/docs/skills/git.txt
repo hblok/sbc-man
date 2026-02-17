@@ -1,4 +1,12 @@
+Use MCP GitHub Server to clone the repository /hblok/sbc-man/ on branch main.
+Add and push changes in a commit to a new branch.
 
+---
+
+Use MCP GitHub Server to clone the repository /hblok/sbc-man/ on branch draft1.
+Add and push this file in a commit to the same "draft1" branch.
+
+---
 
 5. **Git workflow**: 
 Attach to the repo:
